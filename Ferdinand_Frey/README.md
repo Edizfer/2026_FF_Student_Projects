@@ -10,6 +10,10 @@ Every day a set of Selenium scripts asks up to 16 sellers for the price of the s
 for travel dates 1, 7, 21 and 42 days ahead. The analysis matches identical trains across sellers and compares them.
 Results are published at [sametrain.eu](https://sametrain.eu).
 
+- Report: [REPORT.md](REPORT.md) (one page)
+- Video (30 s, the website): [youtu.be/c4XpN0QVDEY](https://youtu.be/c4XpN0QVDEY)
+- Rebuild all results: `python rebuild.py` (see "How to run")
+
 ## Data
 
 | File | Content |
