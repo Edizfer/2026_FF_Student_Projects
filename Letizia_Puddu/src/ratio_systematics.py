@@ -88,15 +88,11 @@ err_r2_bkg = math.sqrt((err_n2_bkg / n1_bkg)**2 + (n2_bkg * err_n1_bkg / n1_bkg*
 r3_bkg = n3_bkg / n1_bkg
 err_r3_bkg = math.sqrt((err_n3_bkg / n1_bkg)**2 + (n3_bkg * err_n1_bkg / n1_bkg**2)**2)
 
-# ------------------------------------------------------------------
 # systematic uncertainty = difference w.r.t. nominal, summed in quadrature (sig+bkg)
-# ------------------------------------------------------------------
 syst_r2 = math.sqrt((r2_sig - r2_nom)**2 + (r2_bkg - r2_nom)**2)
 syst_r3 = math.sqrt((r3_sig - r3_nom)**2 + (r3_bkg - r3_nom)**2)
 
-# ------------------------------------------------------------------
 # total uncertainty = stat (+) syst
-# ------------------------------------------------------------------
 tot_err_r2 = math.sqrt(err_r2_nom**2 + syst_r2**2)
 tot_err_r3 = math.sqrt(err_r3_nom**2 + syst_r3**2)
 
@@ -104,9 +100,7 @@ print("========== PbPb 2025 ==========")
 print("2S/1S =", r2_nom, "+-", err_r2_nom, "(stat) +-", syst_r2, "(syst)")
 print("3S/1S =", r3_nom, "+-", err_r3_nom, "(stat) +-", syst_r3, "(syst)")
 
-# ------------------------------------------------------------------
 # systematic signal and systematic background -> formula: sys = (n_nom - n_alt) *100 /n_nom
-# ------------------------------------------------------------------
 
 sys_sig_1s = abs(n1_nom - n1_sig)*100 / n1_nom
 sys_sig_2s = abs(n2_nom - n2_sig)*100 / n2_nom
@@ -137,17 +131,13 @@ with open(output_file, "w") as f_out:
 
 print(f"\nSaved table to {output_file}")
 
-# ------------------------------------------------------------------
 # PbPb point in the plot (total error; to show only stat use err_r2_nom and err_r3_nom)
-# ------------------------------------------------------------------
 PbPb2_25 = r2_nom
 err_PbPb2_25 = tot_err_r2
 PbPb3_25 = r3_nom
 err_PbPb3_25 = tot_err_r3
 
-# ------------------------------------------------------------------
 # Plot
-# ------------------------------------------------------------------
 ROOT.gROOT.SetBatch(True)       # do not open the canvas window
 ROOT.gStyle.SetOptStat(0)
 ROOT.gStyle.SetEndErrorSize(4)
@@ -248,5 +238,5 @@ leg.AddEntry(g3, "#it{#Upsilon}(3S)/#it{#Upsilon}(1S)", "ep")
 leg.Draw()
 
 can.RedrawAxis()
-can.SaveAs("results/UpsilonRatios.pdf")
+#can.SaveAs("results/UpsilonRatios.pdf")
 can.Close()
