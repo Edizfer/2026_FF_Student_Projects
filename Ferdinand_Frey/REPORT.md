@@ -13,13 +13,12 @@ Europe, and whether that changes when you book earlier.
 From 13 October to 1 November 2026 a set of Python scripts with Selenium searched 99 routes on 17 booking websites
 every day: the railways' own websites and the reseller Omio. Each search covered a travel date 1, 7, 21 and 42 days
 ahead, 2nd class, one adult, no rail card. Every connection found became one row in `daten/preise.csv`
-(10,737 searches, 42,463 prices). Websites that showed a bot check were skipped, not bypassed.
+(10,737 searches, 42,463 prices).
 
 ## Method
 
 `skripte/auswertung.py` matches offers for the same train: same route and travel date, and either the same departure
-and arrival time (5,657 trains) or a shared train number with times at most 15 minutes (departure) and 20 minutes
-(arrival) apart (429 trains). Prices in other currencies are converted to euro at the ECB rate of the search day,
+and arrival time (5,657 trains) or a shared train number with similar times (429 trains). Prices in other currencies are converted to euro at the ECB rate of the search day,
 prices that cover only part of the route are dropped, and Omio's booking fee is added as an estimate.
 `skripte/kennzahlen.py` then computes the figures below. LTG Link is left out of all figures: the scraper recorded
 only its flexible fare, not the cheaper non-refundable one.
@@ -35,20 +34,18 @@ No website was always the cheapest. The railway of the country where the train s
 MÁV (77 %) were cheapest most often, SBB least often among the railways (30 %). The reseller Omio was the cheapest for
 5 % of its trains and typically asked 13 % more than the cheapest website.
 
-Booking earlier made the gap smaller but did not remove it: the median gap was €20 one day and one week ahead,
+Booking earlier made the gap smaller but did not remove it: the median gap was €20.30 one day and €21.01 one week ahead,
 €11.01 three weeks and €8.39 six weeks ahead, and in every group about 90 % of trains still had different prices.
-These groups are not the same trains, because each search day covered other travel dates.
+The groups contain different trains.
 
 ## Limits
 
 Twenty days of searches and one fare type only. Prices with a rail card or non-refundable fares can rank the
-websites differently. Missing searches (bot checks) and the estimated Omio fee add uncertainty.
+websites differently. Searches blocked by bot checks (skipped, not bypassed) and the estimated Omio fee add uncertainty.
 
 ## Reproducing
 
 `python rebuild.py` rebuilds `daten/vergleich.csv`, `daten/billigste_fahrt.csv`, `grafiken/kennzahlen.md` and both
-figures from `daten/preise.csv`; on the committed data the result is identical to the committed files. The live
-searches cannot be repeated, since prices and websites change. The data are on Zenodo
+figures from `daten/preise.csv`, identical to the committed files. The data are on Zenodo
 ([10.5281/zenodo.23669337](https://doi.org/10.5281/zenodo.23669337), CC BY 4.0), and the results are updated daily at
-[sametrain.eu](https://sametrain.eu), which had 2,260 visits between 18 October and 14 December 2026, three quarters
-of them from links in ChatGPT.
+[sametrain.eu](https://sametrain.eu), which had 2,260 visits by 14 December 2026.
