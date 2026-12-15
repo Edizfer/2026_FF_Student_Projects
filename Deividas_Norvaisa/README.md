@@ -41,7 +41,7 @@ Be vaizdo plokštės praleiskite antrą eilutę su `--index-url`. Tada `torch` b
 
 | Nr. | Komanda | Ką daro | Laikas (RTX 2060) |
 |---|---|---|---|
-| 1 | `python src/12_apmokyti_modeli.py` | apmoko modelį ir išsaugo į `models/clarity_v2` | ~20 min |
+| 1 | `python src/12_atsisiusti_modeli.py` | atsisiunčia projekte naudotą modelį iš [Hugging Face](https://huggingface.co/edizfer/clarity_v2) į `models/clarity_v2` | ~2 min |
 | 2 | `python src/33_pmqs.py` | PMQs duomenys, modelis, 1 ir 2 spėjimų testai | ~3 min |
 | 3 | `python src/34_pmqs_izvalgos.py` | klausėjo pusė, dvikovos, temos, laikas | <1 min |
 | 4 | `python src/35_pmqs_izvalgos2.py` | „medaus mėnuo“, krizė, rinkimai, posėdžio eiga, tonas, stilius | <1 min |
@@ -79,7 +79,7 @@ Skriptai `03–08`, `10–11`, `13–16` yra ankstesni projekto etapai: pirminė
 
 ### Pastaba dėl atkartojamumo
 
-Modelio mokymas vaizdo plokštėje nėra visiškai deterministinis. Iš naujo apmokytas modelis gali duoti truputį kitokius procentus, maždaug ±1–2 procentiniai punktai. Pagrindinės išvados (opozicijai atsakoma mažiau tiesiogiai, premjerų eilė) nuo to nepriklauso.
+Visi rezultatai gauti su modeliu `edizfer/clarity_v2` (1 žingsnis). Skriptas `src/12_apmokyti_modeli.py` leidžia apmokyti modelį iš naujo iš viešų QEvasion duomenų, tačiau toks modelis duoda kitokius absoliučius procentus (apie 20 procentinių punktų žemesnius). Pagrindinės išvados išlieka: opozicijai atsakoma mažiau tiesiogiai (OR 2,3), premjerai statistiškai skiriasi, Brownas nusišneka dažniausiai.
 
 ## 4. Rezultatai
 
